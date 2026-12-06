@@ -88,8 +88,11 @@ ret <- future_map(chunks, \(chunk) {
     features$cluster <- db$cluster
 
     # Build raster, wrap, and return
-    result <- rast(features[, c("x", "y", "cluster")], crs = crs(bldg_i), extent = ext(bldg_i)) |>
-      writeRaster(path(segments_dir_path, bldg_id, ext="tiff"))
+    result <- rast(
+      features[, c("x", "y", "cluster")],
+      crs = crs(bldg_i),
+      extent = ext(bldg_i)
+    ) |> writeRaster(path(segments_dir_path, bldg_id, ext = "tiff"))
   })
 })
 

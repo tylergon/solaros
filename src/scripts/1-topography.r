@@ -28,7 +28,7 @@ ctg@output_options$drivers$SpatRaster$param$overwrite <- TRUE
 
 dem_path <- path(config$output_dir, "dem.tif")
 
-if (FALSE) {
+if (TRUE) {
   log_info("DEM: Generating")
 
   # Configure temporary storage
@@ -55,7 +55,7 @@ if (FALSE) {
 
 ##### Normalized Catalogue #####
 
-if (FALSE) {
+if (TRUE) {
   log_info("nLAS: Generating")
 
   # Set up the output for the normalized point clouds

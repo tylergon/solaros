@@ -10,7 +10,7 @@ log_info("Merging insolation")
 # Read in the dataset
 sebe_dir <- path(config$scratch_dir, "SEBE")
 path_list <- list.files(path = sebe_dir,
-                        pattern = "irr.tif", 
+                        pattern = "irr.tif",
                         recursive = TRUE)
 path_list <- path(sebe_dir, path_list)
 rast_list <- lapply(path_list, rast)

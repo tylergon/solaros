@@ -12,7 +12,7 @@ init_logging(basename(wd), "3-solar_modelling")
 
 tryCatch({
   # Develop a bounding box for our tile
-  matches <- str_match(wd, "(?<xleft>\\d+)_(?<ybottom>\\d+)") |> 
+  matches <- str_match(wd, "(?<xleft>\\d+)_(?<ybottom>\\d+)") |>
     as.data.frame() |>
     mutate(across(c(xleft, ybottom), as.numeric))
   bbox <- ext(c(
@@ -27,7 +27,7 @@ tryCatch({
   # Cut out DSM
   dsm <- rast(path(config$output_dir, "dsm.tif")) |>
     crop(bbox)
-  
+
   # Check that the tile is mostly populated
   total_pixels <- ncell(dsm)
   na_pixels <- global(dsm, fun = \(x) sum(is.na(x)))
@@ -72,7 +72,6 @@ tryCatch({
   met_path <- path(config$input_dir, "metprocessor-output.txt")
 
   # Model
-  # TODO: Is this necessary?
   model <- path(config$project_dir, "src/calculate-insolation.model3")
 
   log_info("Running SEBE")

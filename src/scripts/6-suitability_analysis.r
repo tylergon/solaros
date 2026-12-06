@@ -19,25 +19,36 @@ aspect_crop <- crop(aspect, insolation, extend = TRUE)
 
 log_info("Defining masks")
 
-# Identify locations unsuitable due to slope
-slope_mask <- slope <= 60
-writeRaster(slope_mask, path(config$scratch_dir, "slope_mask.tif"), overwrite=T)
+# SEGMENT AREA :: Above 10m2
+segments <- segments |> dplyr::filter(as.numeric(st_area(geom)) >= 10)
 
-# Identify locations unsuitable due to aspect
+# SLOPE :: Less than 60 degrees
+slope_mask <- slope <= 60
+writeRaster(
+  slope_mask,
+  path(config$scratch_dir, "slope_mask.tif"),
+  overwrite = TRUE
+)
+
+# ASPECT :: Flat or non-North facing
 aspect_mask <- slope <= 10 | (aspect_crop > 45 & aspect_crop < 315)
-writeRaster(aspect_mask, path(config$scratch_dir, "aspect_mask.tif"), overwrite=T)
+writeRaster(
+  aspect_mask,
+  path(config$scratch_dir, "aspect_mask.tif"),
+  overwrite = TRUE
+)
 
 log_info("Applying suitability criteria")
 
 # Apply suitability criteria
-suitable_insolation <- insolation |> 
-    mask(segments) |> 
-    mask(slope_mask, maskvalues = FALSE) |>
-    mask(aspect_mask, maskvalues = FALSE) |>
-    mask(insolation > 800, maskvalues = FALSE)
+suitable_insolation <- insolation |>
+  mask(segments) |>
+  mask(slope_mask, maskvalues = FALSE) |>
+  mask(aspect_mask, maskvalues = FALSE) |>
+  mask(insolation > 800, maskvalues = FALSE)
 
 # Write out
 out_path <- path(config$output_dir, "suitable_insolation.tif")
 writeRaster(suitable_insolation, out_path, overwrite = TRUE)
-  
+
 log_success()
